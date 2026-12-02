@@ -1,95 +1,143 @@
 
+# Interactive Calculator & Unit Converter
+
+# Conversion factors stored in one place
+KM_TO_MILES = 0.621371
+USD_TO_INR = 90.0
+CELSIUS_FACTOR = 9 / 5
+CELSIUS_OFFSET = 32
+
+
+# Input validation
+def get_number(message):
+    while True:
+        try:
+            value = input(message).strip()
+
+            if value == "":
+                print("Input cannot be empty. Try again!")
+                continue
+
+            return float(value)
+
+        except ValueError:
+            print("Invalid input! Please enter a number.")
+
+
+# Arithmetic operations
+def addition(a, b):
+    return a + b
+
+
+def subtraction(a, b):
+    return a - b
+
+
+def multiplication(a, b):
+    return a * b
+
+
+def division(a, b):
+    if b == 0:
+        print("Cannot divide by zero!")
+        return None
+    return a / b
+
+
+# Unit conversion functions
+def km_to_miles(km):
+    return km * KM_TO_MILES
+
+
+def celsius_to_fahrenheit(celsius):
+    return (celsius * CELSIUS_FACTOR) + CELSIUS_OFFSET
+
+
+# Currency conversion functions
+def inr_to_usd(amount):
+    return amount / USD_TO_INR
+
+
+def usd_to_inr(amount):
+    return amount * USD_TO_INR
+
+
+# Basic calculator
 def calculator():
     print("\n--- Basic Calculator ---")
 
-    while True:
-        try:
-            num1 = float(input("Enter first number: "))
-            num2 = float(input("Enter second number: "))
-            break
-        except ValueError:
-            print("Invalid input! Please enter numbers.")
+    num1 = get_number("Enter first number: ")
+    num2 = get_number("Enter second number: ")
 
-    print("\n1. Addition (+)")
-    print("2. Subtraction (-)")
-    print("3. Multiplication (*)")
-    print("4. Division (/)")
+    print("\n1. Addition")
+    print("2. Subtraction")
+    print("3. Multiplication")
+    print("4. Division")
 
-    while True:
-        choice = input("Choose operation (1-4): ")
+    choice = input("Choose operation: ").strip()
 
-        if choice in ["1", "2", "3", "4"]:
-            break
-        print("Invalid choice! Try again.")
+    operations = {
+        "1": addition,
+        "2": subtraction,
+        "3": multiplication,
+        "4": division
+    }
 
-    if choice == "1":
-        print("Result:", num1 + num2)
-    elif choice == "2":
-        print("Result:", num1 - num2)
-    elif choice == "3":
-        print("Result:", num1 * num2)
-    elif choice == "4":
-        if num2 == 0:
-            print("Cannot divide by zero!")
-        else:
-            print("Result:", num1 / num2)
+    if choice not in operations:
+        print("Invalid operation!")
+        return
+
+    result = operations[choice](num1, num2)
+
+    if result is not None:
+        print("Result:", result)
 
 
+# Unit converter
 def unit_converter():
     print("\n--- Unit Converter ---")
     print("1. Kilometers to Miles")
     print("2. Celsius to Fahrenheit")
 
-    while True:
-        choice = input("Choose conversion (1-2): ")
+    choice = input("Choose conversion: ").strip()
 
-        if choice in ["1", "2"]:
-            break
-        print("Invalid choice! Try again.")
+    if choice not in ["1", "2"]:
+        print("Invalid conversion!")
+        return
 
-    while True:
-        try:
-            value = float(input("Enter value: "))
-            break
-        except ValueError:
-            print("Please enter a valid number.")
+    value = get_number("Enter value: ")
 
     if choice == "1":
-        print("Miles:", value * 0.621371)
+        print("Miles:", km_to_miles(value))
     else:
-        print("Fahrenheit:", (value * 9/5) + 32)
+        print("Fahrenheit:", celsius_to_fahrenheit(value))
 
 
+# Currency converter
 def currency_converter():
     print("\n--- Currency Converter ---")
     print("1. INR to USD")
     print("2. USD to INR")
 
-    rates = {
-        "1": 1 / 90,
-        "2": 90
-    }
+    choice = input("Choose conversion: ").strip()
 
-    while True:
-        choice = input("Choose conversion (1-2): ")
+    if choice not in ["1", "2"]:
+        print("Invalid conversion!")
+        return
 
-        if choice in rates:
-            break
-        print("Invalid choice! Try again.")
+    amount = get_number("Enter amount: ")
 
-    while True:
-        try:
-            amount = float(input("Enter amount: "))
-            if amount < 0:
-                print("Amount cannot be negative.")
-                continue
-            break
-        except ValueError:
-            print("Enter a valid amount.")
+    if amount < 0:
+        print("Amount cannot be negative!")
+        return
 
-    print("Converted amount:", round(amount * rates[choice], 2))
+    if choice == "1":
+        print("USD:", round(inr_to_usd(amount), 2))
+    else:
+        print("INR:", round(usd_to_inr(amount), 2))
 
 
+# Main menu
 def main():
     while True:
         print("\n==============================")
@@ -98,9 +146,9 @@ def main():
         print("1. Basic Calculator")
         print("2. Unit Converter")
         print("3. Currency Converter")
-        print("4. Exit")
+        print("4. Quit")
 
-        choice = input("Enter your choice (1-4): ")
+        choice = input("Enter your choice: ").strip()
 
         if choice == "1":
             calculator()
@@ -115,4 +163,5 @@ def main():
             print("Invalid choice! Please try again.")
 
 
-main()
+if __name__ == "__main__":
+    main()
